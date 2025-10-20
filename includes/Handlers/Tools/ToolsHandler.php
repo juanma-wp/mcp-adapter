@@ -237,7 +237,7 @@ class ToolsHandler {
 
 		// Run ability Permission Callback.
 		try {
-			$has_permission = $ability->has_permission( $args );
+			$has_permission = $ability->check_permissions( $args );
 			if ( true !== $has_permission ) {
 				// Track permission denied event.
 				$this->mcp->observability_handler::record_event(

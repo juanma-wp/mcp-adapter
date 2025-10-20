@@ -123,7 +123,7 @@ class PromptsHandler {
 			 * @var \WP_Ability $ability
 			 */
 			$ability        = $prompt->get_ability();
-			$has_permission = $ability->has_permission( $arguments );
+			$has_permission = $ability->check_permissions( $arguments );
 			if ( true !== $has_permission ) {
 				return array( 'error' => McpErrorFactory::permission_denied( $request_id, 'Access denied for prompt: ' . $prompt_name )['error'] );
 			}
